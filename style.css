@@ -1,0 +1,912 @@
+/*
+Theme Name: 波波安親班
+Theme URI: https://github.com/twbluenaxela/boboanqin
+Author: 波波安親班
+Description: 波波安親班 After-School Care Center Homepage Theme
+Version: 1.0
+Text Domain: boboanqin
+*/
+
+/* =============================================
+   RESET & BASE
+   ============================================= */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Noto Sans TC', 'Microsoft JhengHei', '微軟正黑體', sans-serif;
+    color: #333;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; height: auto; display: block; }
+
+/* =============================================
+   DESIGN TOKENS
+   ============================================= */
+:root {
+    --red:        #D42A2A;
+    --red-dark:   #B82020;
+    --orange:     #E8722A;
+    --yellow:     #F4C430;
+    --green:      #48A860;
+    --pink:       #E8789A;
+    --blue:       #4A90D9;
+    --cream:      #FFF8F0;
+    --text:       #333333;
+    --muted:      #666666;
+    --border:     #EEEEEE;
+    --shadow-sm:  0 2px 12px rgba(0,0,0,0.08);
+    --shadow-md:  0 8px 24px rgba(0,0,0,0.12);
+    --radius-sm:  8px;
+    --radius-md:  12px;
+    --radius-lg:  24px;
+    --radius-full: 50%;
+}
+
+/* =============================================
+   UTILITY
+   ============================================= */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.btn-primary {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    padding: 12px 32px;
+    border-radius: var(--radius-lg);
+    font-weight: 700;
+    font-size: 15px;
+    transition: background .2s, transform .2s;
+    cursor: pointer;
+}
+.btn-primary:hover { background: var(--red-dark); transform: translateY(-2px); }
+
+.btn-white {
+    display: inline-block;
+    background: #fff;
+    color: var(--red);
+    padding: 12px 32px;
+    border-radius: var(--radius-lg);
+    font-weight: 700;
+    font-size: 15px;
+    transition: background .2s, transform .2s;
+    cursor: pointer;
+}
+.btn-white:hover { background: #f5f5f5; transform: translateY(-2px); }
+
+.btn-outline {
+    display: inline-block;
+    border: 2px solid var(--red);
+    color: var(--red);
+    padding: 8px 22px;
+    border-radius: var(--radius-lg);
+    font-size: 13px;
+    font-weight: 600;
+    transition: background .2s, color .2s;
+    cursor: pointer;
+}
+.btn-outline:hover { background: var(--red); color: #fff; }
+
+/* =============================================
+   HEADER / NAV
+   ============================================= */
+.site-header {
+    background: var(--red);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.nav-inner {
+    display: flex;
+    align-items: center;
+    height: 68px;
+    gap: 32px;
+}
+
+.site-logo {
+    font-size: 22px;
+    font-weight: 900;
+    color: #fff;
+    white-space: nowrap;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+}
+
+.site-logo .custom-logo {
+    height: 44px;
+    width: auto;
+    display: block;
+}
+
+.site-logo img { height: 44px; width: auto; display: block; }
+
+.site-nav {
+    display: flex;
+    gap: 28px;
+    flex: 1;
+    justify-content: center;
+}
+
+.site-nav a {
+    color: rgba(255,255,255,0.92);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color .2s;
+    white-space: nowrap;
+}
+.site-nav a:hover { color: #fff; }
+
+.nav-cta {
+    background: var(--orange);
+    color: #fff !important;
+    padding: 9px 22px;
+    border-radius: var(--radius-lg);
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background .2s;
+}
+.nav-cta:hover { background: #d4651e !important; }
+
+/* Mobile hamburger (hidden on desktop) */
+.nav-hamburger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    padding: 4px;
+    margin-left: auto;
+}
+.nav-hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: #fff;
+    border-radius: 2px;
+}
+
+/* =============================================
+   HERO SECTION
+   ============================================= */
+.hero {
+    background: var(--red);
+    position: relative;
+    padding: 60px 0 0;
+    overflow: hidden;
+}
+
+.hero-inner {
+    display: flex;
+    align-items: flex-end;
+    gap: 32px;
+}
+
+.hero-text {
+    flex: 1;
+    padding-bottom: 60px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: var(--radius-lg);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.hero-title {
+    font-size: 54px;
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 18px;
+    color: #fff;
+}
+
+.hero-title .accent-line {
+    display: block;
+    color: #fff;
+}
+
+.hero-title .heart-char {
+    color: #FFD6D6;
+}
+
+.hero-subtitle {
+    color: rgba(255,255,255,0.92);
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 32px;
+    max-width: 380px;
+}
+
+/* Decorative floating elements */
+.hero-deco {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+}
+.hero-deco-bulb  { top: 10px;  left: -20px; font-size: 36px; opacity: .85; animation: float 3s ease-in-out infinite; }
+.hero-deco-plane { top: 20px;  right: 20px; font-size: 28px; opacity: .85; animation: float 4s ease-in-out infinite reverse; }
+.hero-deco-star1 { bottom: 80px; left: 10px; font-size: 22px; opacity: .7; animation: float 3.5s ease-in-out infinite; }
+.hero-deco-smile { bottom: 100px; right: 40px; font-size: 32px; opacity: .85; animation: float 2.8s ease-in-out infinite reverse; }
+.hero-deco-star2 { top: 60px;  left: 40%;  font-size: 18px; opacity: .6; animation: float 4.2s ease-in-out infinite; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-8px); }
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-img {
+    width: 100%;
+    max-width: 500px;
+    height: 340px;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+/* Placeholder when no actual photo is set */
+.hero-img-placeholder {
+    width: 100%;
+    max-width: 500px;
+    height: 340px;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    background: linear-gradient(160deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%);
+    border: 3px solid rgba(255,255,255,0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+    font-weight: 500;
+}
+.hero-img-placeholder .placeholder-icon { font-size: 64px; }
+
+/* Wave divider hero → features */
+.wave-divider {
+    display: block;
+    width: 100%;
+    line-height: 0;
+}
+
+/* =============================================
+   FEATURES SECTION
+   ============================================= */
+.features {
+    background: #fff;
+    padding: 64px 0;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    text-align: center;
+}
+
+.feature-item { }
+
+.feature-icon-wrap {
+    width: 88px;
+    height: 88px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    font-size: 40px;
+    transition: transform .2s;
+}
+.feature-item:hover .feature-icon-wrap { transform: scale(1.08); }
+
+.feature-icon-wrap.orange { background: #FFF3E0; }
+.feature-icon-wrap.green  { background: #E8F5E9; }
+.feature-icon-wrap.pink   { background: #FCE4EC; }
+.feature-icon-wrap.blue   { background: #E3F2FD; }
+
+.feature-item h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+}
+
+.feature-item p {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* =============================================
+   COURSES SECTION
+   ============================================= */
+.courses {
+    background: var(--cream);
+    padding: 64px 0;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 36px;
+}
+
+.section-title {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--text);
+    padding-left: 16px;
+    border-left: 5px solid var(--red);
+}
+
+.view-all-link {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--red);
+    font-size: 14px;
+    font-weight: 600;
+    transition: gap .2s;
+}
+.view-all-link:hover { gap: 8px; text-decoration: underline; }
+
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.course-card {
+    background: #fff;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform .25s, box-shadow .25s;
+}
+.course-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-md);
+}
+
+.course-card-thumb {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.course-card-thumb-placeholder {
+    width: 100%;
+    height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+}
+.course-card-thumb-placeholder .ph-icon { font-size: 42px; }
+
+.course-card:nth-child(1) .course-card-thumb-placeholder { background: linear-gradient(135deg, #FF8A65, #E64A19); }
+.course-card:nth-child(2) .course-card-thumb-placeholder { background: linear-gradient(135deg, #66BB6A, #2E7D32); }
+.course-card:nth-child(3) .course-card-thumb-placeholder { background: linear-gradient(135deg, #42A5F5, #1565C0); }
+.course-card:nth-child(4) .course-card-thumb-placeholder { background: linear-gradient(135deg, #AB47BC, #6A1B9A); }
+
+.course-card-body { padding: 18px; }
+
+.course-card-body h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+.course-card-body p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 16px;
+}
+
+/* =============================================
+   CTA SECTION
+   ============================================= */
+.cta-section {
+    background: var(--red);
+    position: relative;
+    padding: 80px 0 64px;
+}
+
+.cta-inner {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.cta-text { flex: 1; }
+
+.cta-text h2 {
+    font-size: 36px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.3;
+    margin-bottom: 18px;
+}
+
+.cta-text p {
+    color: rgba(255,255,255,0.92);
+    font-size: 15px;
+    line-height: 1.85;
+    margin-bottom: 30px;
+    max-width: 400px;
+}
+
+.cta-image { flex: 1; display: flex; justify-content: center; }
+
+.cta-img {
+    width: 100%;
+    max-width: 460px;
+    border-radius: var(--radius-md);
+    object-fit: cover;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+}
+
+.cta-img-placeholder {
+    width: 100%;
+    max-width: 460px;
+    height: 300px;
+    border-radius: var(--radius-md);
+    background: rgba(255,255,255,0.15);
+    border: 3px solid rgba(255,255,255,0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: rgba(255,255,255,0.75);
+    font-size: 14px;
+}
+.cta-img-placeholder .placeholder-icon { font-size: 60px; }
+
+/* =============================================
+   FOOTER
+   ============================================= */
+.site-footer {
+    background: #fff;
+    border-top: 1px solid var(--border);
+    padding: 36px 0 20px;
+}
+
+.footer-contact-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.footer-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #555;
+}
+
+.footer-icon-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-full);
+    background: var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.footer-social-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.fb-btn {
+    width: 36px;
+    height: 36px;
+    background: #1877F2;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 900;
+    font-size: 16px;
+    transition: background .2s, transform .2s;
+}
+.fb-btn:hover { background: #1558b0; transform: scale(1.1); }
+
+.footer-sep {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0 0 16px;
+}
+
+.footer-copyright {
+    text-align: center;
+    font-size: 13px;
+    color: #aaa;
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 1024px) {
+    .courses-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .container { padding: 0 20px; }
+
+    /* Nav */
+    .site-nav { display: none; }
+    .nav-cta  { display: none; }
+    .nav-hamburger { display: flex; }
+    .site-nav.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 68px;
+        left: 0; right: 0;
+        background: var(--red-dark);
+        padding: 16px 20px;
+        gap: 16px;
+        z-index: 999;
+    }
+
+    /* Hero */
+    .hero-inner { flex-direction: column; gap: 0; }
+    .hero-text  { padding-bottom: 32px; }
+    .hero-title { font-size: 38px; }
+    .hero-img, .hero-img-placeholder { max-width: 100%; height: 240px; }
+
+    /* Features */
+    .features-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+
+    /* Courses */
+    .courses-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+    /* CTA */
+    .cta-inner { flex-direction: column; gap: 32px; }
+    .cta-text h2 { font-size: 28px; }
+    .cta-img, .cta-img-placeholder { max-width: 100%; }
+
+    /* Footer */
+    .footer-contact-row { flex-direction: column; gap: 16px; }
+}
+
+@media (max-width: 480px) {
+    .hero-title { font-size: 32px; }
+    .features-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .courses-grid  { grid-template-columns: 1fr; }
+    .section-title { font-size: 22px; }
+}
+
+/* =============================================
+   HERO DECORATIVE LAYER
+   ============================================= */
+
+/* Deco layer sits inside the hero but coordinates match the 1200px content box */
+.hero-deco-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+    overflow: hidden;
+}
+
+/* =============================================
+   HERO PHOTO FADE
+   ============================================= */
+
+/* Strip WordPress page wrappers on front page */
+.home .site-main,
+.home .entry-content,
+.home article { margin: 0; padding: 0; }
+
+/* =============================================
+   BLOCK EDITOR COMPATIBILITY
+   ============================================= */
+
+/* Strip default block padding so our sections control spacing */
+.hero.wp-block-group,
+.features.wp-block-group,
+.courses.wp-block-group,
+.cta-section.wp-block-group { padding-left: 0 !important; padding-right: 0 !important; }
+
+/* ── Hero ── */
+.hero.wp-block-group { background: var(--red); padding-top: 60px !important; padding-bottom: 0 !important; }
+
+.hero .wp-block-columns.hero-inner {
+    display: flex !important;
+    align-items: flex-end;
+    gap: 32px;
+    padding: 0 40px;
+}
+
+.hero .wp-block-column.hero-text  { padding-bottom: 60px; }
+.hero .wp-block-column.hero-image { display: flex !important; justify-content: center; align-items: flex-end; }
+
+.hero .hero-title.wp-block-heading {
+    font-size: 54px;
+    font-weight: 900;
+    line-height: 1.15;
+    color: #fff;
+    margin-bottom: 18px;
+}
+
+.hero .wp-block-paragraph { color: rgba(255,255,255,0.92); font-size: 16px; line-height: 1.8; margin-bottom: 32px; }
+.hero .hero-badge { color: #fff; background: rgba(255,255,255,0.18); }
+
+.hero .wp-block-button__link {
+    background: #fff !important;
+    color: var(--red) !important;
+    border-radius: var(--radius-lg) !important;
+    padding: 12px 32px !important;
+    font-weight: 700 !important;
+    border: none !important;
+}
+
+.hero .wp-block-image { margin: 0; width: 100%; }
+.hero .wp-block-image img {
+    width: 100%;
+    max-width: 500px;
+    height: 340px;
+    object-fit: cover;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    display: block;
+    margin: 0 auto;
+}
+
+/* ── Features ── */
+.features.wp-block-group { background: #fff; padding-top: 64px !important; padding-bottom: 64px !important; }
+
+.features .wp-block-columns.features-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 32px !important;
+    text-align: center;
+    padding: 0 40px;
+}
+
+.features .wp-block-column.feature-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    flex-basis: auto !important;
+    flex-grow: 0 !important;
+}
+
+.features .wp-block-heading { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+.features .wp-block-paragraph { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+
+/* ── Courses ── */
+.courses.wp-block-group { background: var(--cream); padding-top: 64px !important; padding-bottom: 64px !important; }
+
+.courses .section-header { padding: 0 40px; margin-bottom: 36px; }
+
+.courses .wp-block-columns.courses-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 24px !important;
+    padding: 0 40px;
+}
+
+.courses .wp-block-column.course-card {
+    background: #fff;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    flex-basis: auto !important;
+    padding: 0 !important;
+    transition: transform .25s, box-shadow .25s;
+}
+.courses .wp-block-column.course-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+
+.courses .course-card .wp-block-image { margin: 0; }
+.courses .course-card .wp-block-image img { width: 100%; height: 180px; object-fit: cover; border-radius: 0; display: block; }
+.courses .course-card .wp-block-heading { font-size: 17px; font-weight: 700; margin: 16px 16px 8px; }
+.courses .course-card .wp-block-paragraph { font-size: 13px; color: var(--muted); line-height: 1.65; margin: 0 16px 14px; }
+.courses .course-card .wp-block-buttons { padding: 0 16px 16px; }
+
+.courses .is-style-outline .wp-block-button__link {
+    border: 2px solid var(--red) !important;
+    color: var(--red) !important;
+    background: transparent !important;
+    border-radius: var(--radius-lg) !important;
+    padding: 8px 22px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+}
+.courses .is-style-outline .wp-block-button__link:hover { background: var(--red) !important; color: #fff !important; }
+
+/* ── CTA ── */
+.cta-section.wp-block-group { background: var(--red); padding-top: 80px !important; padding-bottom: 64px !important; position: relative; }
+
+.cta-wave-top { display: block; margin-top: -72px; position: relative; z-index: 1; }
+
+.cta-section .wp-block-columns.cta-inner {
+    display: flex !important;
+    align-items: center;
+    gap: 60px;
+    padding: 0 40px;
+    position: relative;
+    z-index: 2;
+}
+
+.cta-section .wp-block-column.cta-text  { flex-basis: 50% !important; }
+.cta-section .wp-block-column.cta-image { flex-basis: 50% !important; display: flex !important; justify-content: center; }
+
+.cta-section .wp-block-heading { font-size: 36px; font-weight: 900; color: #fff; line-height: 1.3; margin-bottom: 18px; }
+.cta-section .wp-block-paragraph { color: rgba(255,255,255,0.92); font-size: 15px; line-height: 1.85; margin-bottom: 30px; }
+
+.cta-section .wp-block-button__link {
+    background: #fff !important;
+    color: var(--red) !important;
+    border-radius: var(--radius-lg) !important;
+    padding: 12px 32px !important;
+    font-weight: 700 !important;
+    border: none !important;
+}
+
+.cta-section .wp-block-image { margin: 0; width: 100%; }
+.cta-section .wp-block-image img { width: 100%; max-width: 460px; border-radius: var(--radius-md); box-shadow: 0 12px 40px rgba(0,0,0,.25); }
+
+/* ── Responsive (block) ── */
+@media (max-width: 768px) {
+    .hero .wp-block-columns.hero-inner,
+    .cta-section .wp-block-columns.cta-inner { flex-direction: column !important; }
+    .hero .hero-title.wp-block-heading { font-size: 38px; }
+    .cta-section .wp-block-heading { font-size: 28px; }
+    .features .wp-block-columns.features-grid,
+    .courses .wp-block-columns.courses-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
+@media (max-width: 480px) {
+    .features .wp-block-columns.features-grid,
+    .courses .wp-block-columns.courses-grid { grid-template-columns: 1fr !important; }
+}
+
+/* =============================================
+   HERO V2 — IMAGE CENTER STAGE, CREAM BG
+   ============================================= */
+
+/* Cream background, tall section */
+.hero.wp-block-group {
+    background: #FFF9F5 !important;
+    padding-top: 0 !important;
+    min-height: 500px;
+}
+
+/* Center-align columns vertically, constrained like other sections */
+.hero .wp-block-columns.hero-inner {
+    align-items: center !important;
+    min-height: 500px;
+    padding-top: 40px;
+    padding-bottom: 40px;
+    gap: 0 !important;
+    max-width: 1200px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* Narrow text column */
+.hero .wp-block-column.hero-text {
+    flex: 0 0 38% !important;
+    max-width: 38%;
+    padding-bottom: 20px !important;
+    padding-right: 24px;
+    z-index: 3;
+}
+
+/* Wide image column */
+.hero .wp-block-column.hero-image {
+    flex: 0 0 62% !important;
+    max-width: 62%;
+    align-items: stretch !important;
+    padding: 0 !important;
+}
+
+/* Dark heading text */
+.hero .hero-title.wp-block-heading { color: #1a1a1a !important; }
+
+/* Dark paragraph text */
+.hero .wp-block-paragraph,
+.hero .hero-subtitle { color: #444 !important; }
+
+/* Badge: subtle red tint */
+.hero .hero-badge {
+    color: var(--red);
+    background: rgba(212,42,42,0.08);
+}
+
+/* Button: solid red (inverted from old white) */
+.hero .wp-block-button__link {
+    background: var(--red) !important;
+    color: #fff !important;
+}
+
+/* Image: fills column, tall, fades LEFT */
+.hero .wp-block-column.hero-image .wp-block-image { margin: 0; width: 100%; }
+
+.hero .wp-block-column.hero-image .wp-block-image img,
+.hero-img {
+    height: 500px !important;
+    max-width: none !important;
+    width: 100% !important;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 0 !important;
+    -webkit-mask-image: linear-gradient(to left, black 55%, transparent 100%) !important;
+    mask-image:         linear-gradient(to left, black 55%, transparent 100%) !important;
+}
+
+/* Bottom wave stays white (transitions into features section) */
+.hero .wave-divider path { fill: #fff; }
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .hero .wp-block-column.hero-text  { flex: 1 1 100% !important; max-width: 100%; padding-right: 0; }
+    .hero .wp-block-column.hero-image { flex: 1 1 100% !important; max-width: 100%; }
+    .hero .wp-block-column.hero-image .wp-block-image img { height: 280px !important; }
+}
+
+/* Keep hero tall enough on large screens */
+@media (min-width: 1400px) {
+    .hero .wp-block-columns.hero-inner { min-height: 580px; }
+    .hero .wp-block-column.hero-image .wp-block-image img,
+    .hero-img { height: 580px !important; }
+}
